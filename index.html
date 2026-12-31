@@ -92,6 +92,16 @@ dt{font-weight:600}dd{margin:0}
 .final{background:var(--marino);color:var(--crema);padding-top:clamp(52px,7vw,104px);overflow:clip}
 .final .in{max-width:1440px;margin:auto;padding-inline:var(--gap);display:grid;gap:22px;justify-items:start}
 .final .btn{background:var(--crema);color:var(--marino)}.final .btn:hover{background:#fff}
+form{display:grid;gap:12px;width:100%;max-width:560px}
+form>label:first-child{font-weight:600}
+.fila{display:flex;flex-wrap:wrap;gap:10px}
+.fila input{flex:1 1 240px;min-height:50px;padding:0 16px;font:inherit;color:var(--marino);background:#fff;border:0;border-radius:0}
+.fila .btn{flex:0 0 auto;justify-content:center;border:0;font:600 17px Figtree,system-ui,sans-serif;cursor:pointer}
+.fila .btn:disabled{opacity:.6;cursor:default}
+.acepto{display:grid;grid-template-columns:24px 1fr;gap:12px;font-size:16px;padding:6px 0;cursor:pointer}
+.acepto input{width:24px;height:24px;margin:0;accent-color:var(--arena)}
+.trampa{position:absolute;left:-9999px}
+.estado{font-weight:600}.estado:empty{display:none}
 /* el perro se estira: solo se repite la columna central del dibujo */
 .perro{--h:clamp(104px,17vw,250px);height:var(--h);margin:clamp(44px,6vw,88px) var(--gap) 0;border-style:solid;border-width:0 calc(var(--h)*1.6317) 0 calc(var(--h)*.8286);border-image:url(img/perro.png) 0 514 0 261 fill stretch}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
@@ -103,6 +113,7 @@ footer svg{height:54px;width:auto;display:block}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 
 @media(max-width:760px){
+ .fila .btn{flex:1 1 100%}
  .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;height:auto;gap:0;padding:0}
  .hero>div{padding:20px var(--gap) 28px}
  .hero img{height:auto;aspect-ratio:4/5;object-position:50% 10%}
@@ -157,13 +168,21 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <div class="final">
  <div class="in">
   <h2>La primera colección está en camino</h2>
-  <p>Sin prisa, pero viene. Lo contaremos primero en Instagram.</p>
-  <a class="btn" href="https://www.instagram.com/kaelo.club/" target="_blank" rel="noopener">Seguir a @kaelo.club</a>
+  <p>Sin prisa, pero viene. Déjanos tu correo y te avisamos cuando salga.</p>
+  <form id="avisame" method="post" action="https://b4f8a783.sibforms.com/serve/MUIFAFQ1JQda-RVYzK-Pzk5XQ7o7Qa4txs35mcDUqA2JeDPDoisX2K7M-oUvKndGc4pZb07TBiWs4LI1DRpRYoSVDYR1qzRQQtTHd9DOWMIoY9ibGK4qanyYgDYHlVO3giAtmHwIuz5ZbtGlN0BHZ7ufiZg9iOkdyxnvQ9YCG3lfU2XFrSvwVSFIG6KMYDtGyHEIZT2psApLmxvIIQ==">
+   <label for="correo">Tu correo</label>
+   <div class="fila"><input id="correo" type="email" name="EMAIL" autocomplete="email" required><button class="btn">Avísame</button></div>
+   <label class="acepto"><input type="checkbox" name="OPT_IN" value="1" required><span>Quiero recibir correos de KAELO CLUB y he leído la <a href="privacidad.html">política de privacidad</a>. Puedo darme de baja cuando quiera.</span></label>
+   <input class="trampa" type="text" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <input type="hidden" name="locale" value="es">
+   <p class="estado" role="status"></p>
+  </form>
  </div>
  <div class="perro" role="img" aria-label="Perro salchicha muy largo"></div>
  <footer>
   <svg viewBox="82 366 861 291" role="img" aria-label="KAELO CLUB"><use href="#logo"/></svg>
   <a href="https://www.instagram.com/kaelo.club/" target="_blank" rel="noopener">Instagram: @kaelo.club</a>
+  <a href="privacidad.html">Privacidad</a>
  </footer>
 </div>
 
@@ -182,6 +201,16 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   c.addEventListener('scroll',()=>b.forEach((x,i)=>x.setAttribute('aria-pressed',i===pos())),{passive:true});
   c.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();ir(Math.max(0,Math.min(2,pos()+d)))}});
  }
+ const a=document.getElementById('avisame'),e=a.querySelector('.estado'),b=a.querySelector('button');
+ a.addEventListener('submit',async v=>{
+  v.preventDefault();b.disabled=true;e.textContent='Enviando…';
+  try{
+   const r=await(await fetch(a.action+'?isAjax=1',{method:'POST',body:new FormData(a)})).json();
+   if(!r.success)throw 0;
+   a.reset();e.textContent='Casi está. Te hemos enviado un correo: ábrelo y confirma.';
+  }catch{e.textContent='No se ha podido enviar. Revisa el correo o inténtalo en un rato.'}
+  b.disabled=false;
+ });
 }
 </script>
 </body>
