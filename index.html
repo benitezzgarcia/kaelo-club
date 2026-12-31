@@ -17,7 +17,7 @@
 <style>
 @font-face{font-family:Bodoni;src:url(fonts/bodoni.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{--marino:#032855;--crema:#F4ECDF;--arena:#D6C0A0;--marron:#3B261C;--gap:max(5vw,20px)}
+:root{--marino:#032855;--crema:#F4ECDF;--arena:#D6C0A0;--gap:max(5vw,20px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--crema);color:var(--marino);color-scheme:light;font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -58,16 +58,16 @@ dl{margin:8px 0 0;border-top:1px solid;border-color:color-mix(in srgb,currentCol
 dl div{display:grid;grid-template-columns:6em 1fr;padding:11px 0;border-bottom:1px solid;border-color:inherit}
 dt{font-weight:600}dd{margin:0}
 
-.final{background:var(--marron);color:var(--crema);padding-top:clamp(52px,7vw,104px);overflow:clip}
+.final{background:var(--marino);color:var(--crema);padding-top:clamp(52px,7vw,104px);overflow:clip}
 .final .in{max-width:1440px;margin:auto;padding-inline:var(--gap);display:grid;gap:22px;justify-items:start}
-.final .btn{background:var(--crema);color:var(--marron)}.final .btn:hover{background:#fff}
+.final .btn{background:var(--crema);color:var(--marino)}.final .btn:hover{background:#fff}
 /* el perro se estira: solo se repite la columna central del dibujo */
 .perro{--h:clamp(104px,17vw,250px);height:var(--h);margin:clamp(44px,6vw,88px) var(--gap) 0;border-style:solid;border-width:0 calc(var(--h)*1.6317) 0 calc(var(--h)*.8286);border-image:url(img/perro.png) 0 514 0 261 fill stretch}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
  .perro{animation:estira linear both;animation-timeline:view();animation-range:entry 20% entry calc(100% + 60px)}
  @keyframes estira{from{width:calc(var(--h)*2.48)}to{width:calc(100% - 2*var(--gap))}}
 }}
-footer{border-top:3px solid #B98555;padding:26px var(--gap) 34px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer{border-top:3px solid var(--arena);padding:26px var(--gap) 34px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
 footer svg{height:54px;width:auto;display:block}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 
@@ -88,7 +88,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <header>
  <a class="logo" href="#inicio" aria-label="KAELO CLUB, inicio"><svg viewBox="82 366 861 291" aria-hidden="true"><use href="#logo"/></svg></a>
  <nav aria-label="Principal">
-  <a class="t" href="#chiringuito">Chiringuito</a><a class="t" href="#pueblo">Pueblo</a><a class="t" href="#sello">Sello</a>
+  <a class="t" href="#chiringuito">Chiringuito</a><a class="t" href="#pueblo">Pueblo</a>
   <a href="https://www.instagram.com/kaelo.club/" target="_blank" rel="noopener">Instagram</a>
  </nav>
 </header>
@@ -121,14 +121,6 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  </div>
 </div></section>
 
-<section class="prenda" id="sello" style="--f:#F4ECDF;--t:#3B261C"><div>
- <div class="fotos" data-n="Camiseta Sello" data-k="sello"></div>
- <div class="texto">
-  <h2>Sello</h2>
-  <p>Un perro salchicha con sello propio: marco grabado, borde dentado y matasellos de KAELO CLUB.</p>
-  <dl><div><dt>Prenda</dt><dd>Camiseta marrón</dd></div><div><dt>Espalda</dt><dd>El sello, en crema, gris y caramelo</dd></div><div><dt>Delante</dt><dd>El logo pequeño, en crema</dd></div></dl>
- </div>
-</div></section>
 </main>
 
 <div class="final">
