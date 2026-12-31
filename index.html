@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KAELO CLUB</title>
+<title>KAELO CLUB | Camisetas y sudaderas con dibujo propio</title>
 <meta name="description" content="KAELO CLUB. Aquí no hay prisa. Camisetas y sudaderas con dibujo propio: chiringuito, pueblo y verano todo el año.">
 <link rel="canonical" href="https://benitezzgarcia.github.io/kaelo-club/">
 <meta property="og:type" content="website">
@@ -13,7 +13,38 @@
 <meta property="og:image" content="https://benitezzgarcia.github.io/kaelo-club/img/compartir.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F4ECDF">
+<link rel="preload" as="image" href="img/coleccion-1100.webp" imagesrcset="img/coleccion-720.webp 720w, img/coleccion-1100.webp 1100w, img/coleccion.webp 1450w" imagesizes="(max-width:760px) 100vw, 50vw" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="fonts/bodoni.woff2" crossorigin>
 <link rel="icon" href="img/logo.svg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://benitezzgarcia.github.io/kaelo-club/#marca",
+   "name": "KAELO CLUB",
+   "url": "https://benitezzgarcia.github.io/kaelo-club/",
+   "logo": "https://benitezzgarcia.github.io/kaelo-club/img/logo-google.png",
+   "image": "https://benitezzgarcia.github.io/kaelo-club/img/compartir.jpg",
+   "slogan": "Aquí no hay prisa.",
+   "description": "Marca de camisetas y sudaderas con dibujo propio.",
+   "sameAs": [
+    "https://www.instagram.com/kaelo.club/"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "name": "KAELO CLUB",
+   "url": "https://benitezzgarcia.github.io/kaelo-club/",
+   "inLanguage": "es",
+   "publisher": {
+    "@id": "https://benitezzgarcia.github.io/kaelo-club/#marca"
+   }
+  }
+ ]
+}
+</script>
 <style>
 @font-face{font-family:Bodoni;src:url(fonts/bodoni.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
@@ -100,7 +131,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   <p>Chiringuito, pueblo y verano todo el año. Camisetas y sudaderas con dibujo propio.</p>
   <a class="btn" href="#chiringuito">Ver la colección</a>
  </div>
- <img src="img/coleccion.webp" width="1450" height="2035" alt="Camiseta blanca Chiringuito y sudadera azul marino Pueblo, vistas por la espalda sobre terciopelo granate">
+ <img src="img/coleccion-1100.webp" srcset="img/coleccion-720.webp 720w, img/coleccion-1100.webp 1100w, img/coleccion.webp 1450w" sizes="(max-width:760px) 100vw, 50vw" fetchpriority="high" width="1450" height="2035" alt="Camiseta blanca Chiringuito y sudadera azul marino Pueblo, vistas por la espalda sobre terciopelo granate">
 </div>
 
 <section class="prenda" id="chiringuito" style="--f:#032855;--t:#F4ECDF"><div>
@@ -138,11 +169,12 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 
 <script>
 {
+ const anchos={chiringuitodetalle:1100};
  const vistas=[['espalda','Espalda'],['delante','Delante'],['detalle','Detalle']];
  const suave=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
  for(const f of document.querySelectorAll('.fotos')){
   const {k,n}=f.dataset;
-  f.innerHTML=`<div class="carril" tabindex="0" role="group" aria-label="Fotos: ${n}">${vistas.map(([v,t])=>`<img src="img/${k}-${v}.webp" width="1300" height="1118" alt="${n}, ${t.toLowerCase()}">`).join('')}</div><div class="vistas">${vistas.map(([,t],i)=>`<button type="button" aria-pressed="${!i}">${t}</button>`).join('')}</div>`;
+  f.innerHTML=`<div class="carril" tabindex="0" role="group" aria-label="Fotos: ${n}">${vistas.map(([v,t])=>`<img loading="lazy" sizes="(max-width:760px) 95vw, 55vw" srcset="img/${k}-${v}-760.webp 760w, img/${k}-${v}.webp ${anchos[k+v]||1300}w" src="img/${k}-${v}-760.webp" width="1300" height="1118" alt="${n}, ${t.toLowerCase()}">`).join('')}</div><div class="vistas">${vistas.map(([,t],i)=>`<button type="button" aria-pressed="${!i}">${t}</button>`).join('')}</div>`;
   const c=f.firstChild,b=[...f.querySelectorAll('button')];
   const pos=()=>Math.round(c.scrollLeft/c.clientWidth);
   const ir=i=>c.scrollTo({left:i*c.clientWidth,behavior:suave()});
