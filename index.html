@@ -102,13 +102,7 @@ form>label:first-child{font-weight:600}
 .acepto input{width:24px;height:24px;margin:0;accent-color:var(--arena)}
 .trampa{position:absolute;left:-9999px}
 .estado{font-weight:600}.estado:empty{display:none}
-/* el perro se estira: solo se repite la columna central del dibujo */
-.perro{--h:clamp(104px,17vw,250px);height:var(--h);margin:clamp(44px,6vw,88px) var(--gap) 0;border-style:solid;border-width:0 calc(var(--h)*1.6317) 0 calc(var(--h)*.8286);border-image:url(img/perro.png) 0 514 0 261 fill stretch}
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
- .perro{animation:estira linear both;animation-timeline:view();animation-range:entry 20% entry calc(100% + 60px)}
- @keyframes estira{from{width:calc(var(--h)*2.48)}to{width:calc(100% - 2*var(--gap))}}
-}}
-footer{border-top:3px solid var(--arena);padding:26px var(--gap) 34px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer{margin-top:clamp(44px,6vw,88px);border-top:3px solid var(--arena);padding:26px var(--gap) 34px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
 footer svg{height:54px;width:auto;display:block}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 
@@ -178,8 +172,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
    <p class="estado" role="status"></p>
   </form>
  </div>
- <div class="perro" role="img" aria-label="Perro salchicha muy largo"></div>
- <footer>
+  <footer>
   <svg viewBox="82 366 861 291" role="img" aria-label="KAELO CLUB"><use href="#logo"/></svg>
   <a href="https://www.instagram.com/kaelo.club/" target="_blank" rel="noopener">Instagram: @kaelo.club</a>
   <a href="privacidad.html">Privacidad</a>
